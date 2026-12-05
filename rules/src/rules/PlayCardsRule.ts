@@ -39,11 +39,15 @@ export class PlayCardsRule extends BasePlayerTurn {
       this.tableValue
     )
 
-    const allHandCombination = this.getPlayableCombinations(
-      playableCards.getItems().map((item) => item.id as Card),
-      playableCards.length,
-      this.tableValue
-    )
+    // Rulebook, "Fin d'une manche" case 1: playing the whole hand at once regardless of the count
+    // is only allowed to the player who starts a new trick, so never on top of cards already played.
+    const allHandCombination = tableSize
+      ? []
+      : this.getPlayableCombinations(
+          playableCards.getItems().map((item) => item.id as Card),
+          playableCards.length,
+          this.tableValue
+        )
 
     const sortHelper = new SortHelper(this.game)
     if (allHandCombination.length) {
